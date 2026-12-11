@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-brown: #311114;
+  --color-warm-brown: #673A1E;
+  --color-gold-thread: #B89352;
+  --color-on-gold-thread: #311114;
+  --color-cream-canvas: #EAE0D0;
+  --color-primary: #311114;
+  --color-on-primary: #FBF7F2;
+  --color-secondary: #673A1E;
+  --color-on-secondary: #FBF7F2;
+  --color-tertiary: #B89352;
+  --color-on-tertiary: #311114;
+  --color-surface: #EAE0D0;
+  --color-on-surface: #311114;
+  --color-surface-container-low: #F2EAE0;
+  --color-surface-container: #E2D6C3;
+  --color-surface-container-high: #D8C9B3;
+  --color-on-surface-variant: #514444;
+  --color-outline: #837374;
+  --color-outline-variant: #CBBBA5;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-headline: "Cormorant Garamond", Georgia, serif;
+  --font-title: "Manrope", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-label: "Manrope", system-ui, sans-serif;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 48px;
+  --spacing-page-margin-mobile: 16px;
+
+  --ease-state-change: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-surface-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain-lift: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #EAE0D0;
+  color: #311114;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Thread-by-thread garment stitching animation (Part 1 Loading Curtain) */
+@keyframes dropThread {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes stitchOutline {
+  0% {
+    stroke-dashoffset: 680;
+    opacity: 0.2;
+  }
+  15% {
+    opacity: 1;
+  }
+  65% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  85% {
+    stroke-dashoffset: 0;
+    opacity: 0.25;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes fillGarment {
+  0%, 42% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  62% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  78% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes resolveWordmark {
+  0%, 66% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  95% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0.95;
+    transform: translateY(-6px) scale(1);
+  }
+}
+
+@keyframes curtainLift {
+  0% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@keyframes reducedFade {
+  0% {
+    opacity: 0;
+  }
+  25%, 75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.loader-active .thread-drop {
+  animation: dropThread 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.loader-active .thread-drop-delay {
+  animation: dropThread 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+}
+
+.loader-active .stitch-path {
+  stroke-dasharray: 680;
+  stroke-dashoffset: 680;
+  animation: stitchOutline 2.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.loader-active .stitch-path-gold {
+  stroke-dasharray: 680;
+  stroke-dashoffset: 680;
+  animation: stitchOutline 2.5s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
+}
+
+.loader-active .garment-fill {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fillGarment 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.loader-active .brand-resolve {
+  opacity: 0;
+  animation: resolveWordmark 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.loader-curtain.curtain-exit {
+  animation: curtainLift 0.7s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-active .thread-drop,
+  .loader-active .thread-drop-delay,
+  .loader-active .stitch-path,
+  .loader-active .stitch-path-gold,
+  .loader-active .garment-fill {
+    display: none !important;
+  }
+  .loader-active .brand-resolve {
+    opacity: 1;
+    animation: reducedFade 1.8s ease-out forwards;
+  }
+  .loader-curtain.curtain-exit {
+    animation: reducedFade 0.4s ease-out forwards;
+  }
+}
+
+.fabric-layer {
+  position: sticky;
+  top: 0;
+}
+
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
+  .fabric-layer {
+    position: relative;
+    top: auto;
+  }
+}

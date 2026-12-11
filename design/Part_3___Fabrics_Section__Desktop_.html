@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fabrics — Casa Cimelio (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d81d8c77a48a2be9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-brown': '#311114',
+        'warm-brown': '#673A1E',
+        'gold-thread': '#B89352',
+        'on-gold-thread': '#311114',
+        'cream-canvas': '#FBF7F2',
+        'primary': '#311114',
+        'on-primary': '#FBF7F2',
+        'secondary': '#673A1E',
+        'on-secondary': '#FBF7F2',
+        'tertiary': '#B89352',
+        'on-tertiary': '#311114',
+        'surface': '#FBF7F2',
+        'on-surface': '#311114',
+        'surface-container-low': '#FEFCFA',
+        'surface-container': '#F4F0EB',
+        'surface-container-high': '#E6E2DD',
+        'on-surface-variant': '#514444',
+        'outline': '#837374',
+        'outline-variant': '#D5C2C2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '48px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '96px', letterSpacing: '-2px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'curtain-lift': '700ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'curtain-lift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'curtain-lift': 'cubic-bezier(0.76, 0, 0.24, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .fabric-layer {
+      position: sticky;
+      top: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fabric-layer {
+        position: relative;
+        top: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- FLOATING PILL NAVIGATION -->
+  <header class="sticky top-6 z-40 w-full px-page-margin flex items-center justify-between pointer-events-none">
+    <a href="/" class="pointer-events-auto inline-flex items-center rounded-full bg-surface-container-low/90 backdrop-blur-md border border-outline-variant px-5 py-2.5 text-on-surface">
+      <span class="font-display italic text-headline-sm" data-design-text-token="headline-sm">Casa Cimelio</span>
+    </a>
+
+    <nav aria-label="Primary Navigation" class="pointer-events-auto flex items-center gap-6 rounded-full bg-surface-container-low/90 backdrop-blur-md border border-outline-variant px-7 py-2.5">
+      <a href="/collections" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-on-surface" data-design-text-token="label-sm">The Collection</a>
+      <a href="/fabric-and-colour" aria-current="page" class="font-label text-label-sm uppercase tracking-widest text-on-surface underline decoration-tertiary underline-offset-4" data-design-text-token="label-sm">Fabric &amp; Colour Studio</a>
+      <a href="/philosophy" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-on-surface" data-design-text-token="label-sm">Our Philosophy</a>
+      <a href="/design-consultation" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-on-surface" data-design-text-token="label-sm">Design Consultation</a>
+    </nav>
+
+    <div class="pointer-events-auto flex items-center gap-2 rounded-full bg-surface-container-low/90 backdrop-blur-md border border-outline-variant px-3 py-1.5">
+      <a href="/search" aria-label="Search" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface hover:bg-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+      </a>
+      <a href="/wishlist" aria-label="Wishlist" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface hover:bg-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+      </a>
+      <a href="/account" aria-label="Account" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface hover:bg-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="w-full">
+    <!-- Section Intro -->
+    <section class="max-w-[1440px] mx-auto px-page-margin pt-12 pb-16 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-sm uppercase tracking-widest text-secondary" data-design-text-token="label-sm">On the cutting table · Placeholder mill specs</span>
+        <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Scroll to layer</span>
+      </div>
+      <h1 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">The Cloth Library</h1>
+      <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+        Each bolt settles over the last like cloth on a cutting table. Specifications below use placeholder values until final mill sheets are supplied.
+      </p>
+    </section>
+
+    <!-- STACKING FABRIC LAYERS -->
+    <div class="relative w-full">
+
+      <!-- LAYER 01: Linen -->
+      <section class="fabric-layer z-10 w-full min-h-screen flex items-end border-t border-outline-variant overflow-hidden bg-surface-container">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhGOrSQJyCnahVJ_1qewBskBONQ1LmzqKJajSUA2v67IIPtDx9bw69XZLwnSLb1GS7k8r32qFGH0BP2Mq7Xwu8tK9SALm7nErdFMrZVVUIA6Q_-CEKUWInpvCBNZCXi4yicqGd5FtnjtVyfTtXb_VLEhHc_WoyrYnrq9P5va52KVOpcbdQw_Kv3cTr5cRuZyr8wB8_tAQtDXz-J6nfyenZz0N9IwcS79L_nch8S3vTZbvvKOoky0I9WQr9hh0" alt="Close-up weave of ivory flax linen cloth" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="035d6576221ed225===../../images/fabric_linen_ivory.jpg">
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-transparent pointer-events-none"></div>
+
+        <div class="relative z-10 w-full max-w-[1440px] mx-auto px-page-margin py-14 grid grid-cols-12 gap-gutter-xl items-end">
+          <div class="col-span-5 flex flex-col gap-3">
+            <span class="font-label text-label-sm uppercase tracking-widest text-secondary" data-design-text-token="label-sm">Bolt 01 · Placeholder Data</span>
+            <h2 class="font-display text-display-lg text-on-surface" data-design-text-token="display-lg">[Placeholder] Atelier Flax Linen</h2>
+            <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+              100% Linen (Placeholder) · +₹1,200 per garment (Placeholder)
+            </p>
+            <div class="pt-2">
+              <a href="/fabric-and-colour?fabric=atelier-flax-linen" class="inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3.5 font-label text-label-lg uppercase tracking-widest transition-colors hover:bg-secondary">
+                <span data-design-text-token="label-lg">Make a piece in this fabric</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-span-7 rounded-md bg-surface-container-low/95 border border-outline-variant p-6 grid grid-cols-3 gap-x-6 gap-y-5">
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Composition</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">100% Linen [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Weight</span>
+              <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">185 GSM [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Weave</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Open Plain Slub [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Feel / Handle</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Crisp, dry, softens with wear</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Breathability / Season</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">High · Summer &amp; Humid</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Care</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Cold gentle wash, line dry</span>
+            </div>
+            <div class="col-span-2">
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant pb-1" data-design-text-token="label-sm">Offered in</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Shirts · Relaxed Trousers [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant pb-1.5" data-design-text-token="label-sm">Colours</span>
+              <div class="flex items-center gap-2">
+                <span title="Undyed Ivory" class="w-5 h-5 rounded-full bg-surface border border-outline-variant ring-2 ring-tertiary ring-offset-1"></span>
+                <span title="Warm Brown" class="w-5 h-5 rounded-full bg-secondary border border-outline-variant"></span>
+                <span title="Deep Espresso" class="w-5 h-5 rounded-full bg-primary border border-outline-variant"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYER 02: Giza Cotton Poplin -->
+      <section class="fabric-layer z-20 w-full min-h-screen flex items-end border-t border-outline-variant overflow-hidden bg-surface-container">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhvD3fawmRn_Ers8oX7x7IQLqBZLrEufhTB7RHE0Tc6jxsO77CoaAjqWDWlA1s5fCVCRkNIRCq80xThgSYLGcRulC6NxK5dXjffvETHfyjh32lAUm4bF-0CIdobA8emaPAbBCofcADr4G_p8eqTdPFhJl_CDK3ORvkccgFF4xcDmZJnkfqaMGM6qkhNp6D2pkP2kUj6yztQ56OINkYZ0dUm_XKQuxz7CWu-VPSKEl5oVl06TeYo3eHNedVIxZPdw" alt="Close-up weave of deep espresso Giza cotton poplin" class="absolute inset-0 w-full h-full object-cover" loading="lazy" data-stitch-original-src="dfc0f0643fc30b5e===../../images/fabric_cotton_poplin.jpg">
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/85 to-transparent pointer-events-none"></div>
+
+        <div class="relative z-10 w-full max-w-[1440px] mx-auto px-page-margin py-14 grid grid-cols-12 gap-gutter-xl items-end">
+          <div class="col-span-5 flex flex-col gap-3">
+            <span class="font-label text-label-sm uppercase tracking-widest text-secondary" data-design-text-token="label-sm">Bolt 02 · Placeholder Data</span>
+            <h2 class="font-display text-display-lg text-on-surface" data-design-text-token="display-lg">[Placeholder] Long-Staple Poplin</h2>
+            <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+              100% Cotton (Placeholder) · Included / +₹0 (Placeholder)
+            </p>
+            <div class="pt-2">
+              <a href="/fabric-and-colour?fabric=long-staple-poplin" class="inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3.5 font-label text-label-lg uppercase tracking-widest transition-colors hover:bg-secondary">
+                <span data-design-text-token="label-lg">Make a piece in this fabric</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-span-7 rounded-md bg-surface-container-low/95 border border-outline-variant p-6 grid grid-cols-3 gap-x-6 gap-y-5">
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Composition</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">100% Cotton [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Weight</span>
+              <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">130 GSM [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Weave</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Tight Plain Poplin [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Feel / Handle</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Smooth, cool, subtle lustre</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Breathability / Season</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Medium-High · All-Season</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Care</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Gentle wash, steam press</span>
+            </div>
+            <div class="col-span-2">
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant pb-1" data-design-text-token="label-sm">Offered in</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Shirts [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant pb-1.5" data-design-text-token="label-sm">Colours</span>
+              <div class="flex items-center gap-2">
+                <span title="Deep Espresso" class="w-5 h-5 rounded-full bg-primary border border-outline-variant ring-2 ring-tertiary ring-offset-1"></span>
+                <span title="Undyed Ivory" class="w-5 h-5 rounded-full bg-surface border border-outline-variant"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYER 03: Tropical Wool-Silk -->
+      <section class="fabric-layer z-30 w-full min-h-screen flex items-end border-t border-outline-variant overflow-hidden bg-surface-container">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCLxRm5fIQbvkleh5E2GQPcbFcHQzFyofNwmPfMt_w1yp1wGZAJRnl6XE2gnRGEtg8AYpEVeOsYteNw6W10I7c5e1eKosMSxjZ-wDHpW1mDALW4xZmxLbPZXluLi8s_72YNYe3YXUXMbbzuu7qTj98de6-Q72zcoWFgHVEl9pWznMSHLFjGZXJ2ctXymyPP_lvJE-Yn3pOKBpIGyo8Au4F69nYBinNByosNz_RgDSM1SS-cCxP880NKqPo" alt="Close-up twill weave of warm walnut wool-silk suiting" class="absolute inset-0 w-full h-full object-cover" loading="lazy" data-stitch-original-src="d57171ab45f01634===../../images/fabric_silk_wool.jpg">
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/85 to-transparent pointer-events-none"></div>
+
+        <div class="relative z-10 w-full max-w-[1440px] mx-auto px-page-margin py-14 grid grid-cols-12 gap-gutter-xl items-end">
+          <div class="col-span-5 flex flex-col gap-3">
+            <span class="font-label text-label-sm uppercase tracking-widest text-secondary" data-design-text-token="label-sm">Bolt 03 · Placeholder Data</span>
+            <h2 class="font-display text-display-lg text-on-surface" data-design-text-token="display-lg">[Placeholder] Tropical Wool-Silk</h2>
+            <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+              85% Wool · 15% Silk (Placeholder) · +₹2,400 per garment (Placeholder)
+            </p>
+            <div class="pt-2">
+              <a href="/fabric-and-colour?fabric=tropical-wool-silk" class="inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3.5 font-label text-label-lg uppercase tracking-widest transition-colors hover:bg-secondary">
+                <span data-design-text-token="label-lg">Make a piece in this fabric</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-span-7 rounded-md bg-surface-container-low/95 border border-outline-variant p-6 grid grid-cols-3 gap-x-6 gap-y-5">
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Composition</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">85% Wool, 15% Silk [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Weight</span>
+              <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">240 GSM [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Weave</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">2/2 Fine Twill [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Feel / Handle</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Fluid drape, crease-resistant</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Breathability / Season</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Balanced · Autumn to Spring</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Care</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Dry clean only</span>
+            </div>
+            <div class="col-span-2">
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant pb-1" data-design-text-token="label-sm">Offered in</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Tailored Trousers [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant pb-1.5" data-design-text-token="label-sm">Colours</span>
+              <div class="flex items-center gap-2">
+                <span title="Walnut Brown" class="w-5 h-5 rounded-full bg-secondary border border-outline-variant ring-2 ring-tertiary ring-offset-1"></span>
+                <span title="Deep Espresso" class="w-5 h-5 rounded-full bg-primary border border-outline-variant"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYER 04: Heavy Combed Jersey -->
+      <section class="fabric-layer z-30 w-full min-h-screen flex items-end border-t border-outline-variant overflow-hidden bg-surface-container">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDaKizb9TCJ_BjaPFSPSf9Hie27IfTBiG-ZgyWXg8AtdWFMlUcR5Eup9ScPe2nWLrNOSrkBvMz6tASNHbCIbZDbjjM6ckZp0szUgjAhE1-Ku-N2Qcioagw7V2_1UOsa33nCw34eRXDL6C_2QIB0WFXXTgj5bDkWx6yPBXtue633_x-AW7QD5jYNP6Ep8hwwZAgaYA9ZrBtlKj9Y4YDfusqL4rlRx_qqzkw_4saCuIBBGcVTxBLAW0nZpsYmv8GE" alt="Close-up knit of warm sand heavyweight cotton jersey" class="absolute inset-0 w-full h-full object-cover" loading="lazy" data-stitch-original-src="0d57cae218998539===../../images/fabric_heavy_jersey.jpg">
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/85 to-transparent pointer-events-none"></div>
+
+        <div class="relative z-10 w-full max-w-[1440px] mx-auto px-page-margin py-14 grid grid-cols-12 gap-gutter-xl items-end">
+          <div class="col-span-5 flex flex-col gap-3">
+            <span class="font-label text-label-sm uppercase tracking-widest text-secondary" data-design-text-token="label-sm">Bolt 04 · Placeholder Data</span>
+            <h2 class="font-display text-display-lg text-on-surface" data-design-text-token="display-lg">[Placeholder] Heavy Interlock Jersey</h2>
+            <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+              100% Combed Cotton (Placeholder) · Included / +₹0 (Placeholder)
+            </p>
+            <div class="pt-2">
+              <a href="/fabric-and-colour?fabric=heavy-interlock-jersey" class="inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3.5 font-label text-label-lg uppercase tracking-widest transition-colors hover:bg-secondary">
+                <span data-design-text-token="label-lg">Make a piece in this fabric</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-span-7 rounded-md bg-surface-container-low/95 border border-outline-variant p-6 grid grid-cols-3 gap-x-6 gap-y-5">
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Composition</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">100% Combed Cotton [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Weight</span>
+              <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">280 GSM [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Weave</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Double-Knit Interlock [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Feel / Handle</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Substantial, matte, structured</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Breathability / Season</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Medium · Year-round</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Care</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Cold wash, dry flat</span>
+            </div>
+            <div class="col-span-2">
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant pb-1" data-design-text-token="label-sm">Offered in</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">T-Shirts [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase tracking-widest text-on-surface-variant pb-1.5" data-design-text-token="label-sm">Colours</span>
+              <div class="flex items-center gap-2">
+                <span title="Warm Sand" class="w-5 h-5 rounded-full bg-surface-container-high border border-outline-variant ring-2 ring-tertiary ring-offset-1"></span>
+                <span title="Deep Espresso" class="w-5 h-5 rounded-full bg-primary border border-outline-variant"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+
+
+</body></html>

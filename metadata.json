@@ -1,0 +1,6 @@
+{
+  "name": "Casa Cimelio",
+  "description": "Casa Cimelio — Distinctive made-to-order Indian menswear atelier, featuring The Collection, The Cloth Library, and Bespoke Fabric & Colour Studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Collection — Casa Cimelio (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d81d8c77a48a2be9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-brown': '#311114',
+        'warm-brown': '#673A1E',
+        'gold-thread': '#B89352',
+        'on-gold-thread': '#311114',
+        'cream-canvas': '#FBF7F2',
+        'primary': '#311114',
+        'on-primary': '#FBF7F2',
+        'secondary': '#673A1E',
+        'on-secondary': '#FBF7F2',
+        'tertiary': '#B89352',
+        'on-tertiary': '#311114',
+        'surface': '#FBF7F2',
+        'on-surface': '#311114',
+        'surface-container-low': '#FEFCFA',
+        'surface-container': '#F4F0EB',
+        'surface-container-high': '#E6E2DD',
+        'on-surface-variant': '#514444',
+        'outline': '#837374',
+        'outline-variant': '#D5C2C2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '48px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '96px', letterSpacing: '-2px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'curtain-lift': '700ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'curtain-lift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'curtain-lift': 'cubic-bezier(0.76, 0, 0.24, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <!-- MOBILE FLOATING PILL HEADER -->
+  <header class="sticky top-4 z-40 w-full px-page-margin-mobile flex items-center justify-between pointer-events-none">
+    <a href="/" class="pointer-events-auto inline-flex items-center rounded-full bg-surface-container-low/90 backdrop-blur-md border border-outline-variant px-4 py-2 text-on-surface">
+      <span class="font-display italic text-headline-sm" data-design-text-token="headline-sm">Casa Cimelio</span>
+    </a>
+    <div class="pointer-events-auto flex items-center gap-1 rounded-full bg-surface-container-low/90 backdrop-blur-md border border-outline-variant px-2 py-1">
+      <a href="/search" aria-label="Search" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+      </a>
+      <a href="/wishlist" aria-label="Wishlist" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+      </a>
+      <a href="/account" aria-label="Account" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="px-page-margin-mobile pt-8 pb-16 flex flex-col gap-6">
+    <!-- Compact Editorial Intro -->
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-sm uppercase tracking-widest text-secondary" data-design-text-token="label-sm">Made to order</span>
+        <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant tabular-nums" data-design-text-token="label-sm">08 pieces</span>
+      </div>
+      <h1 class="font-display text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">The Collection</h1>
+      <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+        Distinctive designs, considered details, cut for one patron at a time.
+      </p>
+    </div>
+
+    <!-- Horizontal Scrollable Category Pills + Subtle Sort -->
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button type="button" data-filter="all" aria-pressed="true" class="mob-filter shrink-0 rounded-full bg-primary text-on-primary px-4 py-2 font-label text-label-sm uppercase tracking-widest">
+          <span data-design-text-token="label-sm">All</span>
+        </button>
+        <button type="button" data-filter="t-shirts" aria-pressed="false" class="mob-filter shrink-0 rounded-full border border-outline-variant bg-surface-container-low text-on-surface px-4 py-2 font-label text-label-sm uppercase tracking-widest">
+          <span data-design-text-token="label-sm">T-Shirts</span>
+        </button>
+        <button type="button" data-filter="shirts" aria-pressed="false" class="mob-filter shrink-0 rounded-full border border-outline-variant bg-surface-container-low text-on-surface px-4 py-2 font-label text-label-sm uppercase tracking-widest">
+          <span data-design-text-token="label-sm">Shirts</span>
+        </button>
+        <button type="button" data-filter="relaxed-trousers" aria-pressed="false" class="mob-filter shrink-0 rounded-full border border-outline-variant bg-surface-container-low text-on-surface px-4 py-2 font-label text-label-sm uppercase tracking-widest">
+          <span data-design-text-token="label-sm">Relaxed</span>
+        </button>
+        <button type="button" data-filter="tailored-trousers" aria-pressed="false" class="mob-filter shrink-0 rounded-full border border-outline-variant bg-surface-container-low text-on-surface px-4 py-2 font-label text-label-sm uppercase tracking-widest">
+          <span data-design-text-token="label-sm">Tailored</span>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between pt-1 border-t border-outline-variant/60">
+        <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Sort by</span>
+        <select aria-label="Sort collection" class="rounded-full border border-outline-variant bg-surface-container-low px-3 py-1.5 pr-7 font-label text-label-sm uppercase tracking-widest text-on-surface">
+          <option value="newest">Newest</option>
+          <option value="price-asc">Price: Low–High</option>
+          <option value="price-desc">Price: High–Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- CLEAN 2-COLUMN MOBILE EDITORIAL GRID -->
+    <div class="grid grid-cols-2 gap-x-gutter-md gap-y-8">
+      <article class="mob-card flex flex-col gap-2" data-category="t-shirts">
+        <div class="relative aspect-[3/4] rounded-md overflow-hidden bg-surface-container border border-outline-variant/60">
+          <a href="/products/verdant-crest-tee" class="block w-full h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxVBz78CDjA5fcGbFTbHQWd9Z-suPxF4sFJRj8IUUs-f5hDfgFXWiJ4tozSNSWMPSM4_xRdp14McoVvpvq0oiD0UM_CtN3CuE4xFaBBfokXPkPRNH04P65xn8EGtGf6-n9_r5SjXOXj6Kt4cz2B-LCrdVVKxAgw3w_7cfcRRd2M23pnw3MU22o55FIWy9hmjc23dvg_Rt3_r2C3g-O5t7QJkHelRYQy8mGJFXpCuWQvk9DNwMYmUne-LpFEg" alt="Verdant Crest Tee" class="w-full h-full object-cover" loading="lazy" data-stitch-original-src="8e988ebf74b14faf===../../images/tee_verdant_crest.jpg">
+          </a>
+          <button type="button" aria-label="Wishlist Verdant Crest Tee" class="absolute top-2 right-2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low/90 border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">favorite</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <h2 class="font-headline text-title-lg text-on-surface leading-tight" data-design-text-token="title-lg">Verdant Crest Tee</h2>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Deep Espresso</span>
+          <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">₹3,900</span>
+        </div>
+      </article>
+
+      <article class="mob-card flex flex-col gap-2" data-category="t-shirts">
+        <div class="relative aspect-[3/4] rounded-md overflow-hidden bg-surface-container border border-outline-variant/60">
+          <a href="/products/monogram-ground-tee" class="block w-full h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBA5uQT_fqWIXJGjq99wcoJIWggwIo_oHgqLlS9iD8likt3BQMM_SwxnWE67CqoAjqNNpN9onFe6lrCOIj8sCkLv_ifKj7XY6-G07Dwot59028krNqQNHWQcj0DuZt804RoDHAV_1LVNw6jdKtkMyExacRkzAt7CiWOhZMWC5g6ZgnIqeXYw3xgAjS07A7-rPuF70Y4vErzh8oPJHcXLbz1KcxLdiGcJm3Yw3_0fG8AEg_YhjMNY_oG9GEadMRA" alt="Monogram Ground Tee" class="w-full h-full object-cover" loading="lazy" data-stitch-original-src="9b378c006d78de6c===../../images/tee_monogram_ground.jpg">
+          </a>
+          <button type="button" aria-label="Wishlist Monogram Ground Tee" class="absolute top-2 right-2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low/90 border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">favorite</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <h2 class="font-headline text-title-lg text-on-surface leading-tight" data-design-text-token="title-lg">Monogram Ground Tee</h2>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Warm Ivory</span>
+          <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">₹3,600</span>
+        </div>
+      </article>
+
+      <article class="mob-card flex flex-col gap-2" data-category="shirts">
+        <div class="relative aspect-[3/4] rounded-md overflow-hidden bg-surface-container border border-outline-variant/60">
+          <a href="/products/vine-placket-shirt" class="block w-full h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUv9wOrVcdN2ZNcovmSmcDmiFcRSy2cvD5JNTHlq_0oHPn4jVK_lnUWYEXHxjqgAK9VErFlO1wbxgoCiq5GGIYIM2gCkC4QR6P8vVY7uHwmArHyFS7gdWl5pMcYw4QoCCQtAuUUVJa-Tc7W60FVp3AjKWmKF11dbDhX5Ogtf5u4cju5oa5NjAGTSHfjvsw3qvhTchuzm54qjaZ78ZcGuOKtkyhEl66MIIPbT8gdnOZfeYeWO5hHPbNFlOaCXg" alt="Vine Placket Shirt" class="w-full h-full object-cover" loading="lazy" data-stitch-original-src="4d62b08444fd5300===../../images/shirt_vine_placket.jpg">
+          </a>
+          <button type="button" aria-label="Wishlist Vine Placket Shirt" class="absolute top-2 right-2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low/90 border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">favorite</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <h2 class="font-headline text-title-lg text-on-surface leading-tight" data-design-text-token="title-lg">Vine Placket Shirt</h2>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Undyed Ivory</span>
+          <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">₹7,900</span>
+        </div>
+      </article>
+
+      <article class="mob-card flex flex-col gap-2" data-category="shirts">
+        <div class="relative aspect-[3/4] rounded-md overflow-hidden bg-surface-container border border-outline-variant/60">
+          <a href="/products/atelier-collar-shirt" class="block w-full h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxTeDfQwRVf2R_TAZ-buMINvjNLeFulBSsy-Sk8kuVbrrYW9ks-aeDNtxRnXN3-aovYdsXbTVAfmMOOvITbHNyi58wVu_rtAkrpoVqGQRMHT5Y9Vnu_xMQ5RmH8EvVIVbumuxgkvtxrTFL6Y8dK-2P-FpRAB1-cxNRxTeYxrnv_BcL8RylXJcQ9jFW_Y7Yxtk79ar8fV_OriZ_lOcJzlix0AVasa3QT5YHgQHLyD8UVnJJBc_X4Sl2zPbddvlsrg" alt="Atelier Collar Shirt" class="w-full h-full object-cover" loading="lazy" data-stitch-original-src="828248119aa0a4c0===../../images/shirt_atelier_collar.jpg">
+          </a>
+          <button type="button" aria-label="Wishlist Atelier Collar Shirt" class="absolute top-2 right-2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low/90 border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">favorite</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <h2 class="font-headline text-title-lg text-on-surface leading-tight" data-design-text-token="title-lg">Atelier Collar Shirt</h2>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Deep Espresso</span>
+          <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">₹7,200</span>
+        </div>
+      </article>
+
+      <article class="mob-card flex flex-col gap-2" data-category="relaxed-trousers">
+        <div class="relative aspect-[3/4] rounded-md overflow-hidden bg-surface-container border border-outline-variant/60">
+          <a href="/products/palm-drawstring-pant" class="block w-full h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8dmgohmLbaS-h34ivuTFo7MxwXDgGHVhfT2pHJx7-GqNx8X9CMECBgnMhkSSR-PyyAmvRVzl8qRAfU0Us_RG9daq2XtnnNKo_wudXMgPN6orMi5elgE0iitmgCiwvfbEOnbTzNuRdDG0qZLByPob93CfoEnZAWmwYeUnAGKRp6wtqYmK-cv9QyfZ6ZiWg1EWhZhagOoNnc-wOXS3vfLgrQ1aJhVtwd_BO57oa1ydAleAOC9a7yhFJIGOwiPnxXIZN" alt="Palm Drawstring Pant" class="w-full h-full object-cover" loading="lazy" data-stitch-original-src="4d912b437574f1bf===../../images/trouser_palm_drawstring.jpg">
+          </a>
+          <button type="button" aria-label="Wishlist Palm Drawstring Pant" class="absolute top-2 right-2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low/90 border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">favorite</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <h2 class="font-headline text-title-lg text-on-surface leading-tight" data-design-text-token="title-lg">Palm Drawstring Pant</h2>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Warm Sand</span>
+          <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">₹5,900</span>
+        </div>
+      </article>
+
+      <article class="mob-card flex flex-col gap-2" data-category="relaxed-trousers">
+        <div class="relative aspect-[3/4] rounded-md overflow-hidden bg-surface-container border border-outline-variant/60">
+          <a href="/products/terrace-easy-pant" class="block w-full h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUs6y2URMwbeMxbs7-dUzF7pPRHGdn_wPes8JEHsBScUysB7DsSOZC5GeXE10fivruSgcPKuR_x6m05pU8bFu5oAIPmkQOAsANQl8woPmKLKcMPpAnW6M125TPNJMDvXJVCxWEOwW_TOYn5PMFUAHS8cL8djPYyLaOEDdf9JgPrWM1hJofAkSEIBgd4j8eQPQdHVdFQu-0XERxJcIFsQ5b28wsIdoHtq4VaqodFgwM9NN-QVxzXkqjv_UEq-NFRQ" alt="Terrace Easy Pant" class="w-full h-full object-cover opacity-85" loading="lazy" data-stitch-original-src="1b77cfd76d874812===../../images/trouser_terrace_easy.jpg">
+          </a>
+          <button type="button" aria-label="Wishlist Terrace Easy Pant" class="absolute top-2 right-2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low/90 border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">favorite</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <h2 class="font-headline text-title-lg text-on-surface leading-tight" data-design-text-token="title-lg">Terrace Easy Pant</h2>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Temporarily unavailable</span>
+          <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">₹5,400</span>
+        </div>
+      </article>
+
+      <article class="mob-card flex flex-col gap-2" data-category="tailored-trousers">
+        <div class="relative aspect-[3/4] rounded-md overflow-hidden bg-surface-container border border-outline-variant/60">
+          <a href="/products/colonnade-pleated-trouser" class="block w-full h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC6FtMa9VHpQCHLhmPyBBA0Tz7P0id2i7J9Si6GSxsRdSigeP4w_Npgkt3OYy7s9vgrkZpQb2r7Uno_tsMOcxtbUxH9oHaGctq1C79GwgNXvy5Xs9VCH25nkHeM30gl4hfojNCWC0DuRmF_6pCaWoXhxTeVgjhpzpDerLMUyS19sIU5ZKti2oGbozWiQtv796aq8_7FOpE3ZhjvgSf3Vo0JLndnVnLxgdoU4x1EXheOT2qXfFu6fHkWFdr-xRh3ErSiW_4Z" alt="Colonnade Pleated Trouser" class="w-full h-full object-cover" loading="lazy" data-stitch-original-src="897dd8292cb73422===../../images/trouser_colonnade_pleated.jpg">
+          </a>
+          <button type="button" aria-label="Wishlist Colonnade Pleated Trouser" class="absolute top-2 right-2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low/90 border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">favorite</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <h2 class="font-headline text-title-lg text-on-surface leading-tight" data-design-text-token="title-lg">Colonnade Pleated</h2>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Espresso Charcoal</span>
+          <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">₹8,900</span>
+        </div>
+      </article>
+
+      <article class="mob-card flex flex-col gap-2" data-category="tailored-trousers">
+        <div class="relative aspect-[3/4] rounded-md overflow-hidden bg-surface-container border border-outline-variant/60">
+          <a href="/products/meridian-flat-trouser" class="block w-full h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwObj23ObAWwLQbgeljiVEObLW-WU3tfJTeiIGUpZIt8hntlFTuiqIfZIO2SQJ3-s1juIvEDHpeLjPzfTCh9FasYrfDllhFojN8NXBvMiAynUkFYyXRG7J3ss_I1oYB5HdKF3fKCnllyS1QW4_z7hGPj5WiACKAA4TCfe72A7U_PT8vW4VjlQKggPogb3l0fLt4XeA8LuA1gjL6DZoXfVs1nODlgPlBAxuBLGn_VGJnIAiKZC0cHhjc0pqdgZSyQ" alt="Meridian Flat Trouser" class="w-full h-full object-cover" loading="lazy" data-stitch-original-src="bcdc8995b6e93dee===../../images/trouser_meridian_flat.jpg">
+          </a>
+          <button type="button" aria-label="Wishlist Meridian Flat Trouser" class="absolute top-2 right-2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low/90 border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">favorite</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <h2 class="font-headline text-title-lg text-on-surface leading-tight" data-design-text-token="title-lg">Meridian Flat Trouser</h2>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Walnut Taupe</span>
+          <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">₹8,200</span>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="border-t border-outline-variant bg-surface-container-low px-page-margin-mobile py-8 flex flex-col gap-4">
+    <span class="font-display italic text-headline-md text-on-surface" data-design-text-token="headline-md">Casa Cimelio</span>
+    <div class="flex flex-wrap gap-4 text-on-surface-variant">
+      <a href="/fabric-and-colour" class="font-body text-body-md" data-design-text-token="body-md">Fabric &amp; Colour Studio</a>
+      <a href="/design-consultation" class="font-body text-body-md" data-design-text-token="body-md">Design Consultation</a>
+      <a href="/legal/privacy" class="font-body text-body-md" data-design-text-token="body-md">Privacy Policy</a>
+    </div>
+    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">© 2026 Casa Cimelio.</span>
+  </footer>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.mob-filter');
+      var cards = document.querySelectorAll('.mob-card');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-filter');
+          btns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-outline-variant', !active);
+            b.classList.toggle('bg-surface-container-low', !active);
+            b.classList.toggle('text-on-surface', !active);
+          });
+          cards.forEach(function (c) {
+            c.style.display = (cat === 'all' || c.dataset.category === cat) ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

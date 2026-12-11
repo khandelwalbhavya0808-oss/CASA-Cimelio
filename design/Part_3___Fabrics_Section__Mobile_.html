@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fabrics — Casa Cimelio (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d81d8c77a48a2be9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-brown': '#311114',
+        'warm-brown': '#673A1E',
+        'gold-thread': '#B89352',
+        'on-gold-thread': '#311114',
+        'cream-canvas': '#FBF7F2',
+        'primary': '#311114',
+        'on-primary': '#FBF7F2',
+        'secondary': '#673A1E',
+        'on-secondary': '#FBF7F2',
+        'tertiary': '#B89352',
+        'on-tertiary': '#311114',
+        'surface': '#FBF7F2',
+        'on-surface': '#311114',
+        'surface-container-low': '#FEFCFA',
+        'surface-container': '#F4F0EB',
+        'surface-container-high': '#E6E2DD',
+        'on-surface-variant': '#514444',
+        'outline': '#837374',
+        'outline-variant': '#D5C2C2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '48px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '96px', letterSpacing: '-2px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'curtain-lift': '700ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'curtain-lift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'curtain-lift': 'cubic-bezier(0.76, 0, 0.24, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <header class="sticky top-4 z-40 w-full px-page-margin-mobile flex items-center justify-between pointer-events-none">
+    <a href="/" class="pointer-events-auto inline-flex items-center rounded-full bg-surface-container-low/90 backdrop-blur-md border border-outline-variant px-4 py-2 text-on-surface">
+      <span class="font-display italic text-headline-sm" data-design-text-token="headline-sm">Casa Cimelio</span>
+    </a>
+    <a href="/fabric-and-colour" class="pointer-events-auto inline-flex items-center rounded-full bg-surface-container-low/90 backdrop-blur-md border border-outline-variant px-4 py-2 font-label text-label-sm uppercase tracking-widest text-on-surface">
+      <span data-design-text-token="label-sm">Studio</span>
+    </a>
+  </header>
+
+  <main id="main" class="pt-6 pb-12 flex flex-col gap-6">
+    <section class="px-page-margin-mobile flex flex-col gap-2">
+      <span class="font-label text-label-sm uppercase tracking-widest text-secondary" data-design-text-token="label-sm">Cutting Table · Placeholder Specs</span>
+      <h1 class="font-display text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">The Cloth Library</h1>
+      <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+        Sequential cloth layers on small screens with no heavy pinning.
+      </p>
+    </section>
+
+    <!-- Sequential Non-Pinned Fabric Layers -->
+    <div class="flex flex-col gap-8">
+
+      <!-- Bolt 01 -->
+      <article class="border-y border-outline-variant bg-surface-container-low">
+        <div class="relative h-52 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhGOrSQJyCnahVJ_1qewBskBONQ1LmzqKJajSUA2v67IIPtDx9bw69XZLwnSLb1GS7k8r32qFGH0BP2Mq7Xwu8tK9SALm7nErdFMrZVVUIA6Q_-CEKUWInpvCBNZCXi4yicqGd5FtnjtVyfTtXb_VLEhHc_WoyrYnrq9P5va52KVOpcbdQw_Kv3cTr5cRuZyr8wB8_tAQtDXz-J6nfyenZz0N9IwcS79L_nch8S3vTZbvvKOoky0I9WQr9hh0" alt="Atelier Flax Linen weave" class="w-full h-full object-cover" loading="lazy" data-stitch-original-src="035d6576221ed225===../../images/fabric_linen_ivory.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+        </div>
+        <div class="px-page-margin-mobile pb-6 -mt-6 relative z-10 flex flex-col gap-4">
+          <div>
+            <span class="font-label text-label-sm uppercase tracking-widest text-secondary" data-design-text-token="label-sm">Bolt 01 · +₹1,200 [Placeholder]</span>
+            <h2 class="font-display text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">[Placeholder] Atelier Flax Linen</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-on-surface border-t border-outline-variant pt-4">
+            <div>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Composition</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">100% Linen [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Weight</span>
+              <span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">185 GSM [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Weave</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Open Plain Slub</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Season</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Summer &amp; Humid</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Handle</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Crisp, dry</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Care</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Cold gentle wash</span>
+            </div>
+            <div class="col-span-2 flex items-center justify-between pt-1">
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Shirts · Relaxed Trousers</span>
+              <div class="flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-full bg-surface border border-outline-variant"></span>
+                <span class="w-4 h-4 rounded-full bg-secondary border border-outline-variant"></span>
+                <span class="w-4 h-4 rounded-full bg-primary border border-outline-variant"></span>
+              </div>
+            </div>
+          </div>
+
+          <a href="/fabric-and-colour?fabric=atelier-flax-linen" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-5 py-3 font-label text-label-lg uppercase tracking-widest">
+            <span data-design-text-token="label-lg">Make a piece in this fabric</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Bolt 02 -->
+      <article class="border-y border-outline-variant bg-surface-container-low">
+        <div class="relative h-52 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhvD3fawmRn_Ers8oX7x7IQLqBZLrEufhTB7RHE0Tc6jxsO77CoaAjqWDWlA1s5fCVCRkNIRCq80xThgSYLGcRulC6NxK5dXjffvETHfyjh32lAUm4bF-0CIdobA8emaPAbBCofcADr4G_p8eqTdPFhJl_CDK3ORvkccgFF4xcDmZJnkfqaMGM6qkhNp6D2pkP2kUj6yztQ56OINkYZ0dUm_XKQuxz7CWu-VPSKEl5oVl06TeYo3eHNedVIxZPdw" alt="Long-Staple Poplin weave" class="w-full h-full object-cover" loading="lazy" data-stitch-original-src="dfc0f0643fc30b5e===../../images/fabric_cotton_poplin.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+        </div>
+        <div class="px-page-margin-mobile pb-6 -mt-6 relative z-10 flex flex-col gap-4">
+          <div>
+            <span class="font-label text-label-sm uppercase tracking-widest text-secondary" data-design-text-token="label-sm">Bolt 02 · +₹0 [Placeholder]</span>
+            <h2 class="font-display text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">[Placeholder] Long-Staple Poplin</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-on-surface border-t border-outline-variant pt-4">
+            <div>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Composition</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">100% Cotton [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Weight</span>
+              <span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">130 GSM [Placeholder]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Weave</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Tight Plain Poplin</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Season</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">All-Season</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Handle</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Smooth, cool</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Care</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Gentle wash, steam</span>
+            </div>
+            <div class="col-span-2 flex items-center justify-between pt-1">
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Shirts</span>
+              <div class="flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-full bg-primary border border-outline-variant"></span>
+                <span class="w-4 h-4 rounded-full bg-surface border border-outline-variant"></span>
+              </div>
+            </div>
+          </div>
+
+          <a href="/fabric-and-colour?fabric=long-staple-poplin" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-5 py-3 font-label text-label-lg uppercase tracking-widest">
+            <span data-design-text-token="label-lg">Make a piece in this fabric</span>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+
+
+</body></html>

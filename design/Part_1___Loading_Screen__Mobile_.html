@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casa Cimelio — Loading &amp; Atelier Intro (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d81d8c77a48a2be9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-brown': '#311114',
+        'warm-brown': '#673A1E',
+        'gold-thread': '#B89352',
+        'on-gold-thread': '#311114',
+        'cream-canvas': '#FBF7F2',
+        'primary': '#311114',
+        'on-primary': '#FBF7F2',
+        'secondary': '#673A1E',
+        'on-secondary': '#FBF7F2',
+        'tertiary': '#B89352',
+        'on-tertiary': '#311114',
+        'surface': '#FBF7F2',
+        'on-surface': '#311114',
+        'surface-container-low': '#FEFCFA',
+        'surface-container': '#F4F0EB',
+        'surface-container-high': '#E6E2DD',
+        'on-surface-variant': '#514444',
+        'outline': '#837374',
+        'outline-variant': '#D5C2C2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '48px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '96px', letterSpacing: '-2px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'curtain-lift': '700ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'curtain-lift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'curtain-lift': 'cubic-bezier(0.76, 0, 0.24, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+
+    @keyframes dropThread {
+      0% { transform: translateY(-100%); opacity: 0; }
+      15% { opacity: 1; }
+      70% { transform: translateY(0%); opacity: 1; }
+      100% { transform: translateY(-100%); opacity: 0; }
+    }
+    @keyframes stitchOutline {
+      0% { stroke-dashoffset: 680; opacity: 0.2; }
+      15% { opacity: 1; }
+      65% { stroke-dashoffset: 0; opacity: 1; }
+      85% { stroke-dashoffset: 0; opacity: 0.25; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    @keyframes fillGarment {
+      0%, 42% { opacity: 0; transform: scale(0.98); }
+      62% { opacity: 0.92; transform: scale(1); }
+      78% { opacity: 0.92; }
+      100% { opacity: 0; transform: translateY(-12px); }
+    }
+    @keyframes resolveWordmark {
+      0%, 66% { opacity: 0; transform: translateY(8px) scale(0.96); }
+      82% { opacity: 1; transform: translateY(0) scale(1); }
+      95% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0.95; transform: translateY(-4px) scale(1); }
+    }
+    @keyframes curtainLift {
+      0% { transform: translateY(0%); opacity: 1; }
+      100% { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+    }
+    @keyframes reducedFade {
+      0% { opacity: 0; }
+      25%, 75% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .loader-active .thread-drop { animation: dropThread 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .loader-active .thread-drop-delay { animation: dropThread 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards; }
+    .loader-active .stitch-path { stroke-dasharray: 680; stroke-dashoffset: 680; animation: stitchOutline 2.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards; }
+    .loader-active .stitch-path-gold { stroke-dasharray: 680; stroke-dashoffset: 680; animation: stitchOutline 2.5s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards; }
+    .loader-active .garment-fill { opacity: 0; transform-box: fill-box; transform-origin: center; animation: fillGarment 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .loader-active .brand-resolve { opacity: 0; animation: resolveWordmark 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .loader-curtain.curtain-exit { animation: curtainLift 0.7s cubic-bezier(0.76, 0, 0.24, 1) forwards; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loader-active .thread-drop,
+      .loader-active .thread-drop-delay,
+      .loader-active .stitch-path,
+      .loader-active .stitch-path-gold,
+      .loader-active .garment-fill { display: none !important; }
+      .loader-active .brand-resolve { opacity: 1; animation: reducedFade 1.8s ease-out forwards; }
+      .loader-curtain.curtain-exit { animation: reducedFade 0.4s ease-out forwards; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <!-- PART 1: MOBILE LOADING CURTAIN -->
+  <div id="cc-loader-mob" class="loader-curtain loader-active fixed inset-0 z-50 flex flex-col items-center justify-between bg-surface px-page-margin-mobile py-gutter-lg" role="dialog" aria-label="Casa Cimelio Atelier Intro">
+    <div class="w-full flex items-center justify-between">
+      <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Atelier India</span>
+      <button id="cc-skip-btn-mob" type="button" class="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low px-4 py-1.5 font-label text-label-sm uppercase tracking-widest text-on-surface">
+        <span data-design-text-token="label-sm">Skip</span>
+      </button>
+    </div>
+
+    <div class="relative flex flex-col items-center justify-center w-full h-72">
+      <div class="absolute inset-x-0 -top-16 bottom-0 flex justify-center gap-12 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="thread-drop w-px h-full bg-gradient-to-b from-transparent via-primary to-transparent"></div>
+        <div class="thread-drop-delay w-px h-full bg-gradient-to-b from-transparent via-tertiary to-transparent"></div>
+        <div class="thread-drop w-px h-full bg-gradient-to-b from-transparent via-secondary to-transparent"></div>
+      </div>
+
+      <svg class="w-64 h-48 overflow-visible" viewBox="0 0 360 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="garment-fill" d="M72 42 L104 34 L120 48 L136 34 L168 42 L188 78 L166 90 L156 72 L156 178 L84 178 L84 72 L74 90 L52 78 Z" fill="#F4F0EB"></path>
+        <path class="stitch-path" d="M72 42 L104 34 L120 48 L136 34 L168 42 L188 78 L166 90 L156 72 L156 178 L84 178 L84 72 L74 90 L52 78 Z" stroke="#311114" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path class="stitch-path-gold" d="M104 34 L120 58 L136 34 M120 58 L120 172" stroke="#B89352" stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round"></path>
+
+        <path class="garment-fill" d="M214 52 L286 52 L294 204 L262 204 L250 112 L238 204 L206 204 Z" fill="#F4F0EB"></path>
+        <path class="stitch-path" d="M214 52 L286 52 L294 204 L262 204 L250 112 L238 204 L206 204 Z" stroke="#311114" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path class="stitch-path-gold" d="M214 64 L286 64 M232 64 L224 196 M268 64 L276 196" stroke="#B89352" stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round"></path>
+      </svg>
+
+      <div class="brand-resolve absolute inset-0 flex flex-col items-center justify-center gap-2 pointer-events-none">
+        <svg class="w-10 h-10 text-primary" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.25"></circle>
+          <path d="M29.5 17.5C27.8 15.8 25.5 15 23 15C17.8 15 14 19 14 24C14 29 17.8 33 23 33C25.5 33 27.8 32.2 29.5 30.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+          <path d="M33.5 19.5C32.2 18.2 30.5 17.5 28.5 17.5C24.8 17.5 22 20.4 22 24C22 27.6 24.8 30.5 28.5 30.5C30.5 30.5 32.2 29.8 33.5 28.5" stroke="#B89352" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+        <p class="font-display italic text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Casa Cimelio</p>
+      </div>
+    </div>
+
+    <div class="w-full max-w-[240px] flex flex-col items-center gap-2">
+      <div class="w-full h-px bg-outline-variant overflow-hidden">
+        <div id="cc-progress-bar-mob" class="h-full w-full bg-tertiary origin-left transition-transform duration-curtain-lift ease-curtain-lift" style="transform: scaleX(0);"></div>
+      </div>
+      <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">Made to order</span>
+    </div>
+  </div>
+
+  <!-- UNDERNEATH: MOBILE HOMEPAGE -->
+  <div class="min-h-screen flex flex-col justify-between bg-surface">
+    <header class="sticky top-4 z-30 w-full px-page-margin-mobile flex items-center justify-between">
+      <a href="/" class="inline-flex items-center rounded-full bg-surface-container-low/90 backdrop-blur-md border border-outline-variant px-4 py-2 text-on-surface">
+        <span class="font-display italic text-headline-sm" data-design-text-token="headline-sm">Casa Cimelio</span>
+      </a>
+      <div class="flex items-center gap-1 rounded-full bg-surface-container-low/90 backdrop-blur-md border border-outline-variant px-2 py-1">
+        <a href="/wishlist" aria-label="Wishlist" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+        </a>
+        <a href="/account" aria-label="Account" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin-mobile py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm uppercase tracking-widest text-secondary" data-design-text-token="label-sm">Made to order in India</span>
+        <h1 class="font-display text-display-xl-mobile text-on-surface text-balance" data-design-text-token="display-xl-mobile">Wear something uncommon.</h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Made to order. Finished to the last stitch. Made to be noticed.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="/collections" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3.5 font-label text-label-lg uppercase tracking-widest">
+          <span data-design-text-token="label-lg">Explore collection</span>
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+        <button id="cc-replay-btn-mob" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface px-5 py-3 font-label text-label-lg uppercase tracking-widest">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">replay</span>
+          <span data-design-text-token="label-lg">Replay intro</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-md pt-2">
+        <a href="/collections/shirts" class="block rounded-md overflow-hidden border border-outline-variant bg-surface-container-low">
+          <div class="aspect-[3/4] bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUv9wOrVcdN2ZNcovmSmcDmiFcRSy2cvD5JNTHlq_0oHPn4jVK_lnUWYEXHxjqgAK9VErFlO1wbxgoCiq5GGIYIM2gCkC4QR6P8vVY7uHwmArHyFS7gdWl5pMcYw4QoCCQtAuUUVJa-Tc7W60FVp3AjKWmKF11dbDhX5Ogtf5u4cju5oa5NjAGTSHfjvsw3qvhTchuzm54qjaZ78ZcGuOKtkyhEl66MIIPbT8gdnOZfeYeWO5hHPbNFlOaCXg" alt="Vine Placket Shirt" class="w-full h-full object-cover" data-stitch-original-src="4d62b08444fd5300===../../images/shirt_vine_placket.jpg">
+          </div>
+          <div class="p-3">
+            <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Shirts</span>
+          </div>
+        </a>
+        <a href="/collections/tailored-trousers" class="block rounded-md overflow-hidden border border-outline-variant bg-surface-container-low">
+          <div class="aspect-[3/4] bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC6FtMa9VHpQCHLhmPyBBA0Tz7P0id2i7J9Si6GSxsRdSigeP4w_Npgkt3OYy7s9vgrkZpQb2r7Uno_tsMOcxtbUxH9oHaGctq1C79GwgNXvy5Xs9VCH25nkHeM30gl4hfojNCWC0DuRmF_6pCaWoXhxTeVgjhpzpDerLMUyS19sIU5ZKti2oGbozWiQtv796aq8_7FOpE3ZhjvgSf3Vo0JLndnVnLxgdoU4x1EXheOT2qXfFu6fHkWFdr-xRh3ErSiW_4Z" alt="Colonnade Pleated Trouser" class="w-full h-full object-cover" data-stitch-original-src="897dd8292cb73422===../../images/trouser_colonnade_pleated.jpg">
+          </div>
+          <div class="p-3">
+            <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Trousers</span>
+          </div>
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var loader = document.getElementById('cc-loader-mob');
+      var skipBtn = document.getElementById('cc-skip-btn-mob');
+      var replayBtn = document.getElementById('cc-replay-btn-mob');
+      var progressBar = document.getElementById('cc-progress-bar-mob');
+      var timer = null;
+
+      function hideLoader() {
+        if (!loader) return;
+        loader.classList.add('curtain-exit');
+        try { sessionStorage.setItem('cc_intro_seen_mob', '1'); } catch (e) {}
+        setTimeout(function () { loader.style.display = 'none'; }, 720);
+      }
+
+      function playLoader() {
+        if (!loader) return;
+        clearTimeout(timer);
+        loader.style.display = 'flex';
+        loader.classList.remove('curtain-exit', 'loader-active');
+        void loader.offsetWidth;
+        loader.classList.add('loader-active');
+        if (progressBar) {
+          progressBar.style.transform = 'scaleX(0)';
+          setTimeout(function () { progressBar.style.transform = 'scaleX(1)'; }, 50);
+        }
+        timer = setTimeout(hideLoader, 3000);
+      }
+
+      var alreadySeen = false;
+      try { alreadySeen = sessionStorage.getItem('cc_intro_seen_mob') === '1'; } catch (e) {}
+      if (alreadySeen) {
+        loader.style.display = 'none';
+      } else {
+        playLoader();
+      }
+
+      if (skipBtn) skipBtn.addEventListener('click', function () { clearTimeout(timer); hideLoader(); });
+      if (replayBtn) replayBtn.addEventListener('click', playLoader);
+    })();
+  </script>
+
+
+</body></html>
