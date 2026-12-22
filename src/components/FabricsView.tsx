@@ -18,12 +18,12 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import {
-  FABRIC_BOLTS,
   formatINR,
   type CategoryId,
   type FabricBolt,
   type Product,
 } from '../data/catalog';
+import { useCatalog } from '../lib/catalog';
 import { FabricCareGuideModal } from './FabricCareGuideModal';
 import { FabricMicroscopeModal } from './FabricMicroscopeModal';
 import { ProductPicture } from './ProductPicture';
@@ -78,14 +78,15 @@ const COMPOSITION_FILTERS: CompositionFilterOption[] = [
   },
 ];
 
-const COMPOSITION_FILTER_COUNTS: Record<CompositionFilterId, number> =
-  COMPOSITION_FILTERS.reduce(
+function countByComposition(all: FabricBolt[]): Record<CompositionFilterId, number> {
+  return COMPOSITION_FILTERS.reduce(
     (acc, filter) => {
-      acc[filter.id] = FABRIC_BOLTS.filter(filter.matches).length;
+      acc[filter.id] = all.filter(filter.matches).length;
       return acc;
     },
     {} as Record<CompositionFilterId, number>
   );
+}
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
@@ -168,6 +169,11 @@ export function FabricsView({
   onOpenSizeGuide,
   onAddCommissionToBag,
 }: FabricsViewProps) {
+  const { fabrics: FABRIC_BOLTS } = useCatalog();
+  const COMPOSITION_FILTER_COUNTS = useMemo(
+    () => countByComposition(FABRIC_BOLTS),
+    [FABRIC_BOLTS]
+  );
   const [compositionFilter, setCompositionFilter] =
     useState<CompositionFilterId>('all');
 
@@ -180,7 +186,7 @@ export function FabricsView({
 
   const bolts = useMemo(
     () => FABRIC_BOLTS.filter(activeFilterDef.matches),
-    [activeFilterDef]
+    [FABRIC_BOLTS, activeFilterDef]
   );
   const count = bolts.length;
 
@@ -188,7 +194,7 @@ export function FabricsView({
     if (!preselectedFabricId) return 0;
     const found = FABRIC_BOLTS.findIndex((b) => b.id === preselectedFabricId);
     return found >= 0 ? found : 0;
-  }, [preselectedFabricId]);
+  }, [FABRIC_BOLTS, preselectedFabricId]);
 
   const [activeIndex, setActiveIndex] = useState(initialIdx);
   const [viewport, setViewport] = useState(() => ({
@@ -669,14 +675,14 @@ export function FabricsView({
   const availableSilhouettes = useMemo(() => {
     if (!studioBolt) return [];
     const matching = products.filter(
-      (p) => studioBolt.offeredCategories.includes(p.category) && p.available
+      (p) => p.fabricIds.includes(studioBolt.id) && p.available
     );
     return matching.length > 0 ? matching : products.filter((p) => p.available);
   }, [products, studioBolt]);
 
   const openStudioForBolt = (bolt: FabricBolt) => {
     const matchingProducts = products.filter(
-      (p) => bolt.offeredCategories.includes(p.category) && p.available
+      (p) => p.fabricIds.includes(bolt.id) && p.available
     );
     setStudioBolt(bolt);
     setChosenProductId(matchingProducts[0]?.id || products[0]?.id || '');
@@ -1553,7 +1559,7 @@ export function FabricsView({
                   )}
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {SIZES.map((sz) => {
+                  {(activeStudioProduct?.sizes ?? SIZES).map((sz) => {
                     const selected = chosenSize === sz;
                     return (
                       <button

@@ -25,6 +25,8 @@ interface CatalogAdminViewProps {
   onSaveCustomCutout: (productId: string, dataUrl: string | null) => void;
   onResetAllOverrides: () => void;
   onBackToCarousel: () => void;
+  /** Rendered inside the admin shell (which has its own title and navigation). */
+  embedded?: boolean;
 }
 
 interface CutoutDraft {
@@ -56,6 +58,7 @@ export function CatalogAdminView({
   onSaveCustomCutout,
   onResetAllOverrides,
   onBackToCarousel,
+  embedded = false,
 }: CatalogAdminViewProps) {
   const [cutoutDraft, setCutoutDraft] = useState<CutoutDraft | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -144,7 +147,10 @@ export function CatalogAdminView({
   };
 
   return (
-    <div id="main" className="w-full max-w-[1440px] mx-auto px-4 lg:px-12 py-8 lg:py-12 flex flex-col gap-10">
+    <div
+      id={embedded ? undefined : 'main'}
+      className={embedded ? 'w-full flex flex-col gap-10' : 'w-full max-w-[1440px] mx-auto px-4 lg:px-12 py-8 lg:py-12 flex flex-col gap-10'}
+    >
       {/* Shared hidden file input for per-product automatic cutout upload */}
       <input
         ref={fileInputRef}
@@ -160,9 +166,11 @@ export function CatalogAdminView({
           <span className="font-label text-[11px] font-semibold uppercase tracking-[1.2px] text-secondary">
             Atelier Catalog Admin · Cutouts, Stage &amp; Archive
           </span>
-          <h1 className="font-display text-[32px] leading-[38px] lg:text-[48px] lg:leading-[52px] font-medium text-on-surface">
-            Catalog &amp; Background Colours
-          </h1>
+          {!embedded && (
+            <h1 className="font-display text-[32px] leading-[38px] lg:text-[48px] lg:leading-[52px] font-medium text-on-surface">
+              Catalog &amp; Background Colours
+            </h1>
+          )}
           <p className="font-body text-[14px] leading-[22px] text-on-surface-variant max-w-2xl">
             Every garment floats directly on transparent cutouts with no photo box. Upload a new studio photo on any piece to cut it out automatically with live preview before approving, or override its radial stage colour below.
           </p>
@@ -181,14 +189,16 @@ export function CatalogAdminView({
               </span>
             </button>
           )}
-          <button
-            type="button"
-            onClick={onBackToCarousel}
-            className="inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-[11px] font-semibold uppercase tracking-[1px] hover:bg-secondary cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Preview Carousel</span>
-          </button>
+          {!embedded && (
+            <button
+              type="button"
+              onClick={onBackToCarousel}
+              className="inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-[11px] font-semibold uppercase tracking-[1px] hover:bg-secondary cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Preview Carousel</span>
+            </button>
+          )}
         </div>
       </div>
 

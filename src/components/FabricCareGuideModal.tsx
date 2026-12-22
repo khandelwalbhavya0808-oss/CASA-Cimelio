@@ -13,7 +13,8 @@ import {
   Wind,
   X,
 } from 'lucide-react';
-import { FABRIC_BOLTS, type FabricBolt } from '../data/catalog';
+import type { FabricBolt } from '../data/catalog';
+import { useCatalog } from '../lib/catalog';
 
 interface FabricCareGuideModalProps {
   open: boolean;
@@ -209,17 +210,19 @@ export function FabricCareGuideModal({
   onClose,
   onCommission,
 }: FabricCareGuideModalProps) {
+  const { fabrics: FABRIC_BOLTS } = useCatalog();
+  const firstBoltId = FABRIC_BOLTS[0]?.id ?? 'rituals';
   const [selectedTab, setSelectedTab] = useState<string>(
-    initialFabricId || FABRIC_BOLTS[0].id
+    initialFabricId || firstBoltId
   );
   const [downloaded, setDownloaded] = useState(false);
 
   useEffect(() => {
     if (open) {
-      setSelectedTab(initialFabricId || FABRIC_BOLTS[0].id);
+      setSelectedTab(initialFabricId || firstBoltId);
       setDownloaded(false);
     }
-  }, [initialFabricId, open]);
+  }, [initialFabricId, open, firstBoltId]);
 
   useEffect(() => {
     if (!open) return;
@@ -245,7 +248,7 @@ export function FabricCareGuideModal({
   const activeBolt =
     selectedTab === 'rituals'
       ? null
-      : FABRIC_BOLTS.find((b) => b.id === selectedTab) || FABRIC_BOLTS[0];
+      : FABRIC_BOLTS.find((b) => b.id === selectedTab) || FABRIC_BOLTS[0] || null;
   const activeProtocol = activeBolt
     ? CARE_PROTOCOLS[activeBolt.id] || CARE_PROTOCOLS['wool-silk-cashmere']
     : null;

@@ -109,6 +109,13 @@ export function Footer({ onNavigate }: FooterProps) {
           </button>
           <button
             type="button"
+            onClick={() => onNavigate('commissions')}
+            className="text-left font-body text-[14px] leading-[22px] text-on-surface hover:text-secondary transition-colors cursor-pointer"
+          >
+            Your Commissions
+          </button>
+          <button
+            type="button"
             onClick={() => onNavigate('admin')}
             className="text-left font-body text-[14px] leading-[22px] text-on-surface-variant hover:text-secondary transition-colors cursor-pointer"
           >

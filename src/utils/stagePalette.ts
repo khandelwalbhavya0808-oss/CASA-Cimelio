@@ -11,9 +11,6 @@ export interface StagePalette {
   backdropLabel: string;
 }
 
-const BG_OVERRIDE_STORAGE_KEY = 'cc_admin_bg_overrides_v1';
-const STATUS_OVERRIDE_STORAGE_KEY = 'cc_admin_status_overrides_v1';
-
 function normalizeHex(hex: string): string {
   const clean = hex.trim().replace(/^#/, '');
   if (/^[0-9a-fA-F]{3}$/.test(clean)) {
@@ -246,42 +243,4 @@ export function buildStagePalette(
     garmentSeparation: Number(garmentSep.toFixed(2)),
     backdropLabel,
   };
-}
-
-export function loadBackgroundOverrides(): Record<string, string> {
-  try {
-    const raw = localStorage.getItem(BG_OVERRIDE_STORAGE_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw) as Record<string, string>;
-    return typeof parsed === 'object' && parsed !== null ? parsed : {};
-  } catch {
-    return {};
-  }
-}
-
-export function saveBackgroundOverrides(overrides: Record<string, string>): void {
-  try {
-    localStorage.setItem(BG_OVERRIDE_STORAGE_KEY, JSON.stringify(overrides));
-  } catch {
-    // Ignore storage errors
-  }
-}
-
-export function loadStatusOverrides(): Record<string, boolean> {
-  try {
-    const raw = localStorage.getItem(STATUS_OVERRIDE_STORAGE_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw) as Record<string, boolean>;
-    return typeof parsed === 'object' && parsed !== null ? parsed : {};
-  } catch {
-    return {};
-  }
-}
-
-export function saveStatusOverrides(overrides: Record<string, boolean>): void {
-  try {
-    localStorage.setItem(STATUS_OVERRIDE_STORAGE_KEY, JSON.stringify(overrides));
-  } catch {
-    // Ignore storage errors
-  }
 }

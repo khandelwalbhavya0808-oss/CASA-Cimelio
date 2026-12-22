@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
+import type { PublicSettings } from '../../shared/catalog';
 import type { RouteId } from '../data/catalog';
+import { api, ApiError } from '../lib/api';
+import { useCatalog } from '../lib/catalog';
+
+const newIdempotencyKey = () => crypto.randomUUID();
 
 export function PhilosophyView({ onNavigate }: { onNavigate: (route: RouteId) => void }) {
   const pillars = [
@@ -73,18 +78,49 @@ export function PhilosophyView({ onNavigate }: { onNavigate: (route: RouteId) =>
   );
 }
 
-export function ConsultationView() {
+export function ConsultationView({ initialNotes = '' }: { initialNotes?: string }) {
   const [mode, setMode] = useState<'virtual' | 'atelier'>('atelier');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [date, setDate] = useState('');
   const [interest, setInterest] = useState('Shirts & Tailored Trousers');
-  const [notes, setNotes] = useState('');
+  const [notes, setNotes] = useState(initialNotes);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  // One key per request attempt: a double click or a retried network call files it once.
+  const [requestKey, setRequestKey] = useState(newIdempotencyKey);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmittedRef(`AT-${Math.floor(410 + Math.random() * 580)}`);
+    if (submitting) return;
+    setSubmitting(true);
+    setSubmitError(null);
+    try {
+      const res = await api<{ reference: string }>('/consultations', {
+        body: {
+          idempotencyKey: requestKey,
+          mode,
+          name: name.trim(),
+          email: email.trim(),
+          preferredDate: date,
+          interest,
+          notes: notes.trim(),
+        },
+        auth: true,
+      });
+      setSubmittedRef(res.reference);
+    } catch (err) {
+      setSubmitError(
+        err instanceof ApiError
+          ? err.code === 'VALIDATION'
+            ? 'Please check your details and choose a date within the next year.'
+            : err.message
+          : 'We could not send your request. Please try again.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -133,7 +169,10 @@ export function ConsultationView() {
             </p>
             <button
               type="button"
-              onClick={() => setSubmittedRef(null)}
+              onClick={() => {
+                setSubmittedRef(null);
+                setRequestKey(newIdempotencyKey());
+              }}
               className="w-fit rounded-full border border-outline-variant px-5 py-2.5 font-label text-[11px] font-semibold uppercase tracking-[1px] text-on-surface hover:border-primary cursor-pointer"
             >
               Schedule another appointment
@@ -208,6 +247,7 @@ export function ConsultationView() {
                 <input
                   type="date"
                   required
+                  min={new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10)}
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
                   className="w-full rounded-md border border-outline-variant bg-surface px-3.5 py-2.5 text-[14px]"
@@ -243,8 +283,16 @@ export function ConsultationView() {
               />
             </div>
 
+            {submitError && (
+              <p role="alert" className="font-body text-[12px] leading-[18px] text-error">
+                {submitError}
+              </p>
+            )}
+
             <button
               type="submit"
+              disabled={submitting}
+              aria-busy={submitting}
               className="w-full sm:w-fit inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-7 py-3.5 font-label text-[13px] font-semibold uppercase tracking-[0.8px] hover:bg-secondary transition-colors cursor-pointer"
             >
               <span>Request Consultation</span>
@@ -257,10 +305,14 @@ export function ConsultationView() {
   );
 }
 
-const INFO_CONTENT: Record<
-  Exclude<RouteId, 'home' | 'collection' | 'fabrics' | 'philosophy' | 'consultation' | 'admin'>,
-  { kicker: string; title: string; summary: string; paragraphs: string[] }
-> = {
+type InfoRoute = Exclude<
+  RouteId,
+  'home' | 'collection' | 'fabrics' | 'philosophy' | 'consultation' | 'admin' | 'commissions'
+>;
+
+const buildInfoContent = (
+  s: PublicSettings
+): Record<InfoRoute, { kicker: string; title: string; summary: string; paragraphs: string[] }> => ({
   'size-guide': {
     kicker: 'Pattern Proportions',
     title: 'Size Guide & Measurements',
@@ -278,7 +330,7 @@ const INFO_CONTENT: Record<
       'Complimentary post-delivery alterations, mother-of-pearl button replacement, and seasonal pressing across India.',
     paragraphs: [
       'Every garment arrives with a spare set of horn or mother-of-pearl buttons and a cotton garment bag.',
-      'Should a sleeve length or trouser hem need refinement after delivery, our courier collects and returns the piece within 5 business days.',
+      `Should a sleeve length or trouser hem need refinement after delivery, our courier collects and returns the piece within ${s.alteration_return_business_days} business days.`,
     ],
   },
   contact: {
@@ -323,7 +375,7 @@ const INFO_CONTENT: Record<
     title: 'Terms & Conditions',
     summary: 'Made-to-order commissions are cut individually upon confirmation.',
     paragraphs: [
-      'Production begins within 24 hours of order placement. Specification changes may be requested prior to cutting.',
+      `Payment is settled in full when you place your commission. Before cloth is cut, we send you a summary of your specifications to confirm; production begins within ${s.production_start_hours} hours of your confirmation, and specification changes may be requested until then.`,
       'All prices are inclusive of applicable GST and complimentary insured delivery within India.',
     ],
   },
@@ -338,21 +390,28 @@ const INFO_CONTENT: Record<
   shipping: {
     kicker: 'Dispatch & Care',
     title: 'Shipping, Cancellation & Refunds',
-    summary: '10 to 18 atelier days from pattern cutting to insured doorstep delivery.',
+    summary: `${s.delivery_days_min} to ${s.delivery_days_max} atelier days from pattern cutting to insured doorstep delivery.`,
     paragraphs: [
-      'Orders may be cancelled within 24 hours of placement before cloth is cut. Standard-sized pieces may be exchanged or altered within 14 days of receipt.',
+      `Commissions may be cancelled free of charge until cutting begins, from Your Commissions or by contacting Client Services. Standard-sized pieces may be exchanged or altered within ${s.alteration_window_days} days of receipt.`,
+      `Should a piece arrive damaged, report it within ${s.damage_report_hours} hours of delivery from Your Commissions, with an unboxing video or a link to one. Approved refunds are returned to the original payment method within ${s.refund_processing_days} business days.`,
+      ...(s.grievance_officer_name
+        ? [
+            `Grievance Officer: ${s.grievance_officer_name}${s.grievance_officer_email ? ` · ${s.grievance_officer_email}` : ''}${s.grievance_officer_phone ? ` · ${s.grievance_officer_phone}` : ''}.`,
+          ]
+        : []),
     ],
   },
-};
+});
 
 export function InfoPageView({
   route,
   onNavigate,
 }: {
-  route: Exclude<RouteId, 'home' | 'collection' | 'fabrics' | 'philosophy' | 'consultation' | 'admin'>;
+  route: InfoRoute;
   onNavigate: (route: RouteId) => void;
 }) {
-  const content = INFO_CONTENT[route];
+  const { settings } = useCatalog();
+  const content = buildInfoContent(settings)[route];
 
   return (
     <section id="main" className="w-full max-w-[1440px] mx-auto px-4 lg:px-12 py-12 lg:py-20 flex flex-col gap-8">

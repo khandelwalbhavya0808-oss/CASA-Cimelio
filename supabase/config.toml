@@ -1,0 +1,6 @@
+# Minimal Supabase CLI config: migrations live in supabase/migrations and are applied by
+# .github/workflows/database-migrations.yml (`supabase db push`) to project epltacygfpetklfgljmz.
+project_id = "casa-cimelio"
+
+[db]
+major_version = 17

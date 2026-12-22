@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
@@ -14,13 +14,16 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { formatINR, type FabricBolt, type Product } from '../data/catalog';
+import { api, ApiError } from '../lib/api';
+import { useCatalog } from '../lib/catalog';
 import {
-  ALL_PRODUCTS,
-  FABRIC_BOLTS,
-  formatINR,
-  type FabricBolt,
-  type Product,
-} from '../data/catalog';
+  collectPayment,
+  forgetIdempotencyKey,
+  placeCommission,
+  type CheckoutResponse,
+} from '../lib/checkout';
+import { SessionError, useSession } from '../lib/session';
 import {
   createDefaultMonogram,
   formatMonogramSummary,
@@ -48,6 +51,7 @@ export interface BagItem {
 }
 
 interface CommissionExportContext {
+  fabricById: Map<string, FabricBolt>;
   items: BagItem[];
   subtotal: number | null;
   orderNumber?: string;
@@ -57,6 +61,7 @@ interface CommissionExportContext {
 }
 
 function buildCommissionSummaryText({
+  fabricById,
   items,
   subtotal,
   orderNumber,
@@ -90,7 +95,7 @@ function buildCommissionSummaryText({
   items.forEach((item, idx) => {
     const bolt =
       item.fabric ||
-      FABRIC_BOLTS.find((b) => b.id === item.product.fabricId) ||
+      fabricById.get(item.product.fabricId) ||
       null;
     const itemIndex = String(idx + 1).padStart(2, '0');
     const lineTotal =
@@ -156,7 +161,25 @@ export function SearchOverlay({
   onSelectProduct: (product: Product) => void;
   onSelectFabric: (fabricId: string) => void;
 }) {
+  const { fabrics: FABRIC_BOLTS, fabricById } = useCatalog();
   const [query, setQuery] = useState('');
+  // Server-side, typo-tolerant matches ("turtelneck") for the current query, by id.
+  const [remote, setRemote] = useState<{ q: string; products: string[]; fabrics: string[] } | null>(null);
+
+  useEffect(() => {
+    const q = query.trim().toLowerCase();
+    if (q.length < 2) return;
+    const ctrl = new AbortController();
+    const timer = window.setTimeout(() => {
+      api<{ products: string[]; fabrics: string[] }>(`/search?q=${encodeURIComponent(q)}`, { signal: ctrl.signal })
+        .then((r) => setRemote({ q, products: r.products ?? [], fabrics: r.fabrics ?? [] }))
+        .catch(() => undefined); // local matches still show
+    }, 180);
+    return () => {
+      window.clearTimeout(timer);
+      ctrl.abort();
+    };
+  }, [query]);
 
   const { matchedProducts, matchedFabrics } = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -166,22 +189,33 @@ export function SearchOverlay({
         matchedFabrics: FABRIC_BOLTS.slice(0, 2),
       };
     }
+    // Instant local substring matches first, then the server's fuzzy matches appended.
+    const localProducts = products.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.categoryLabel.toLowerCase().includes(q) ||
+        p.colourway.toLowerCase().includes(q) ||
+        p.fabricName.toLowerCase().includes(q)
+    );
+    const localFabrics = FABRIC_BOLTS.filter(
+      (b) =>
+        b.name.toLowerCase().includes(q) ||
+        b.composition.toLowerCase().includes(q) ||
+        b.weave.toLowerCase().includes(q)
+    );
+    if (remote?.q !== q) return { matchedProducts: localProducts, matchedFabrics: localFabrics };
+    const byId = new Map(products.map((p) => [p.id, p]));
+    const extraProducts = remote.products
+      .map((id) => byId.get(id))
+      .filter((p): p is Product => Boolean(p) && !localProducts.includes(p as Product));
+    const extraFabrics = remote.fabrics
+      .map((id) => fabricById.get(id))
+      .filter((b): b is FabricBolt => Boolean(b) && !localFabrics.includes(b as FabricBolt));
     return {
-      matchedProducts: products.filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.categoryLabel.toLowerCase().includes(q) ||
-          p.colourway.toLowerCase().includes(q) ||
-          p.fabricName.toLowerCase().includes(q)
-      ),
-      matchedFabrics: FABRIC_BOLTS.filter(
-        (b) =>
-          b.name.toLowerCase().includes(q) ||
-          b.composition.toLowerCase().includes(q) ||
-          b.weave.toLowerCase().includes(q)
-      ),
+      matchedProducts: [...localProducts, ...extraProducts],
+      matchedFabrics: [...localFabrics, ...extraFabrics],
     };
-  }, [products, query]);
+  }, [products, query, remote, FABRIC_BOLTS, fabricById]);
 
   if (!open) return null;
 
@@ -313,9 +347,10 @@ export function WishlistDrawer({
   onToggleWishlist: (id: string) => void;
   onSelectProduct: (product: Product) => void;
 }) {
+  const { products: allProducts } = useCatalog();
   if (!open) return null;
 
-  const items = ALL_PRODUCTS.filter((p) => wishlistIds.includes(p.id));
+  const items = allProducts.filter((p) => wishlistIds.includes(p.id));
 
   return (
     <div
@@ -416,7 +451,9 @@ export function BagDrawer({
   onUpdateQty,
   onUpdateItemMonogram,
   onRemoveItem,
-  onClearBag,
+  onOrderPlaced,
+  onViewCommission,
+  onBookConsultation,
 }: {
   open: boolean;
   items: BagItem[];
@@ -425,8 +462,13 @@ export function BagDrawer({
   onUpdateQty: (key: string, delta: number) => void;
   onUpdateItemMonogram: (key: string, monogram: MonogramSpec | undefined) => void;
   onRemoveItem: (key: string) => void;
-  onClearBag: () => void;
+  /** The commission is paid: these bag lines became the order. */
+  onOrderPlaced: (lineKeys: string[]) => void;
+  onViewCommission: (reference: string) => void;
+  onBookConsultation: () => void;
 }) {
+  const { fabricById, settings } = useCatalog();
+  const { patron, sendCode, verifyCode } = useSession();
   const [checkoutMode, setCheckoutMode] = useState(false);
   const [patronName, setPatronName] = useState('');
   const [patronPhone, setPatronPhone] = useState('');
@@ -436,6 +478,13 @@ export function BagDrawer({
   const [showSummaryPreview, setShowSummaryPreview] = useState(false);
   const [copiedState, setCopiedState] = useState(false);
   const [downloadedState, setDownloadedState] = useState(false);
+  // Email-code verification + payment (approved addition A/B).
+  const [checkoutStep, setCheckoutStep] = useState<'details' | 'code'>('details');
+  const [codeSentTo, setCodeSentTo] = useState<string | null>(null);
+  const [verificationCode, setVerificationCode] = useState('');
+  const [resendAvailableAt, setResendAvailableAt] = useState(0);
+  const [busy, setBusy] = useState<null | 'code' | 'order' | 'payment'>(null);
+  const [checkoutError, setCheckoutError] = useState<{ message: string; consult?: boolean } | null>(null);
   const [confirmedOrder, setConfirmedOrder] = useState<{
     orderNumber: string;
     total: number | null;
@@ -453,6 +502,7 @@ export function BagDrawer({
 
   const exportSource: CommissionExportContext | null = confirmedOrder
     ? {
+        fabricById,
         items: confirmedOrder.items,
         subtotal: confirmedOrder.total,
         orderNumber: confirmedOrder.orderNumber,
@@ -462,6 +512,7 @@ export function BagDrawer({
       }
     : items.length > 0
       ? {
+          fabricById,
           items,
           subtotal,
           patronName: patronName.trim() || undefined,
@@ -511,20 +562,137 @@ export function BagDrawer({
     window.setTimeout(() => setCopiedState(false), 2200);
   };
 
-  const handleCheckoutSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const orderNum = `CC-${Math.floor(1040 + Math.random() * 900)}`;
+  // Prefill the email for a signed-in patron (they skip the code step).
+  useEffect(() => {
+    if (patron && !patronEmail) setPatronEmail(patron.email);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [patron]);
+
+  const unpricedNote = {
+    message:
+      'One or more pieces in your bag are priced individually. Please book a design consultation and our atelier will prepare your quotation.',
+    consult: true,
+  };
+
+  const describeError = (err: unknown): { message: string; consult?: boolean } => {
+    if (err instanceof ApiError && err.code === 'UNPRICED_ITEM') return unpricedNote;
+    if (err instanceof ApiError || err instanceof SessionError) return { message: err.message };
+    return { message: 'Something went wrong on our side. Please try again in a moment.' };
+  };
+
+  const sendVerificationCode = async (email: string) => {
+    setBusy('code');
+    try {
+      await sendCode(email);
+      setCodeSentTo(email);
+      setVerificationCode('');
+      setCheckoutStep('code');
+      setResendAvailableAt(Date.now() + 30_000);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const finishOrder = async () => {
+    const snapshot = [...items];
+    const contact = {
+      fullName: patronName.trim(),
+      phone: patronPhone.trim(),
+      email: patronEmail.trim().toLowerCase(),
+      address: patronAddress.trim(),
+    };
+    const lines = snapshot.map((item) => ({
+      lineKey: item.key,
+      productId: item.product.id,
+      fabricId: item.fabric?.id ?? item.product.fabricId,
+      colour: item.colour,
+      size: item.size as 'S' | 'M' | 'L' | 'XL' | 'Made-to-Measure',
+      notes: item.customNotes ?? '',
+      monogram:
+        item.monogram && /^[A-Z]{1,3}$/.test(item.monogram.initials.trim())
+          ? { ...item.monogram, initials: item.monogram.initials.trim() }
+          : null,
+      quantity: item.quantity,
+    }));
+
+    setBusy('order');
+    let order: CheckoutResponse;
+    try {
+      order = await placeCommission({ contact, lines });
+    } finally {
+      setBusy(null);
+    }
+
+    setBusy('payment');
+    let outcome;
+    try {
+      outcome = await collectPayment(order);
+    } finally {
+      setBusy(null);
+    }
+    if (outcome === 'dismissed') {
+      setCheckoutError({
+        message: `Payment was not completed. Commission ${order.reference} is held for ${settings.pending_payment_minutes} minutes; select the button below to complete payment.`,
+      });
+      return;
+    }
+
+    forgetIdempotencyKey();
     setConfirmedOrder({
-      orderNumber: orderNum,
-      total: subtotal,
-      patronName: patronName.trim() || 'Patron',
-      patronEmail: patronEmail.trim() || undefined,
-      patronPhone: patronPhone.trim() || undefined,
-      items: [...items],
+      orderNumber: order.reference,
+      total: order.totalPaise / 100,
+      patronName: contact.fullName || 'Patron',
+      patronEmail: contact.email,
+      patronPhone: contact.phone || undefined,
+      items: snapshot,
     });
-    onClearBag();
+    onOrderPlaced(snapshot.map((i) => i.key));
     setCheckoutMode(false);
+    setCheckoutStep('details');
+    setCodeSentTo(null);
+    setVerificationCode('');
     setShowSummaryPreview(false);
+  };
+
+  const handleCheckoutSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (busy) return;
+    setCheckoutError(null);
+    if (hasUnpricedItem) {
+      setCheckoutError(unpricedNote);
+      return;
+    }
+    const email = patronEmail.trim().toLowerCase();
+    try {
+      if (checkoutStep === 'details') {
+        if (patron?.email === email) {
+          await finishOrder();
+        } else {
+          await sendVerificationCode(email);
+        }
+        return;
+      }
+      setBusy('code');
+      try {
+        await verifyCode(codeSentTo ?? email, verificationCode);
+      } finally {
+        setBusy(null);
+      }
+      setCheckoutStep('details');
+      await finishOrder();
+    } catch (err) {
+      setCheckoutError(describeError(err));
+    }
+  };
+
+  const handleResendCode = async () => {
+    if (busy || Date.now() < resendAvailableAt || !codeSentTo) return;
+    setCheckoutError(null);
+    try {
+      await sendVerificationCode(codeSentTo);
+    } catch (err) {
+      setCheckoutError(describeError(err));
+    }
   };
 
   const renderExportControls = () => (
@@ -678,6 +846,19 @@ export function BagDrawer({
               <button
                 type="button"
                 onClick={() => {
+                  const ref = confirmedOrder.orderNumber;
+                  setConfirmedOrder(null);
+                  setShowSummaryPreview(false);
+                  onViewCommission(ref);
+                }}
+                className="w-fit font-label text-[11px] font-semibold uppercase tracking-[1px] text-secondary hover:text-primary underline underline-offset-4 cursor-pointer"
+              >
+                View commission status
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
                   setConfirmedOrder(null);
                   setShowSummaryPreview(false);
                   onClose();
@@ -695,7 +876,10 @@ export function BagDrawer({
                 </span>
                 <button
                   type="button"
-                  onClick={() => setCheckoutMode(false)}
+                  onClick={() => {
+                    setCheckoutMode(false);
+                    setCheckoutError(null);
+                  }}
                   className="font-label text-[11px] font-semibold uppercase tracking-[1px] text-on-surface-variant hover:text-on-surface cursor-pointer"
                 >
                   Back to bag
@@ -721,7 +905,14 @@ export function BagDrawer({
                 type="email"
                 required
                 value={patronEmail}
-                onChange={(e) => setPatronEmail(e.target.value)}
+                onChange={(e) => {
+                  setPatronEmail(e.target.value);
+                  if (checkoutStep === 'code') {
+                    setCheckoutStep('details');
+                    setCodeSentTo(null);
+                  }
+                }}
+                autoComplete="email"
                 placeholder="Email Address"
                 className="w-full rounded-md border border-outline-variant bg-surface-container-low px-3.5 py-2.5 text-[14px]"
               />
@@ -734,13 +925,69 @@ export function BagDrawer({
                 className="w-full rounded-md border border-outline-variant bg-surface-container-low px-3.5 py-2.5 text-[14px]"
               />
               <div className="rounded-md bg-surface-container p-3 text-[12px] text-on-surface-variant">
-                Complimentary insured courier across India. Payment settled upon pattern confirmation or Cash on Delivery up to ₹15,000.
+                Complimentary insured courier across India. Payment is settled in full when you place your commission; cancel free of charge until cutting begins.
               </div>
+              {checkoutStep === 'code' && codeSentTo && (
+                <div className="flex flex-col gap-2">
+                  <p className="font-body text-[12px] text-on-surface-variant">
+                    We sent a 6-digit code to <strong className="text-on-surface">{codeSentTo}</strong>. Enter it to verify your email.
+                  </p>
+                  <input
+                    type="text"
+                    required
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    pattern="[0-9]{6}"
+                    maxLength={6}
+                    autoFocus
+                    value={verificationCode}
+                    onChange={(e) => setVerificationCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    placeholder="6-digit code"
+                    aria-label="6-digit email code"
+                    className="w-full rounded-md border border-outline-variant bg-surface-container-low px-3.5 py-2.5 text-[14px] tabular-nums tracking-[0.3em]"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleResendCode}
+                    disabled={Boolean(busy)}
+                    className="w-fit font-label text-[11px] font-semibold uppercase tracking-[1px] text-secondary hover:text-primary underline underline-offset-4 cursor-pointer"
+                  >
+                    Resend code
+                  </button>
+                </div>
+              )}
+              {checkoutError && (
+                <div role="alert" className="font-body text-[12px] leading-[18px] text-error">
+                  {checkoutError.message}
+                  {checkoutError.consult && (
+                    <>
+                      {' '}
+                      <button
+                        type="button"
+                        onClick={onBookConsultation}
+                        className="font-label text-[11px] font-semibold uppercase tracking-[1px] text-secondary hover:text-primary underline underline-offset-4 cursor-pointer"
+                      >
+                        Book a design consultation
+                      </button>
+                    </>
+                  )}
+                </div>
+              )}
               <button
                 type="submit"
+                disabled={Boolean(busy)}
+                aria-busy={Boolean(busy)}
                 className="w-full rounded-full bg-primary text-on-primary px-6 py-3.5 font-label text-[13px] font-semibold uppercase tracking-[0.8px] hover:bg-secondary cursor-pointer"
               >
-                Place Made-to-Order Commission · {formatINR(subtotal)}
+                {busy === 'code'
+                  ? 'Verifying email…'
+                  : busy === 'order'
+                    ? 'Placing commission…'
+                    : busy === 'payment'
+                      ? 'Awaiting payment…'
+                      : checkoutStep === 'code'
+                        ? `Verify & Place Commission · ${formatINR(subtotal)}`
+                        : `Place Made-to-Order Commission · ${formatINR(subtotal)}`}
               </button>
             </form>
           ) : (

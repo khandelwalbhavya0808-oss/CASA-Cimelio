@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the name of the existing Worker that serves casacimelio.com in Cloudflare.
+  "name": "casa-cimelio",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Pages and /api go through the Worker (live catalogue inlined, real URLs);
+    // hashed bundles and images under /assets are served straight from the edge.
+    "run_worker_first": ["/*", "!/assets/*", "!/favicon.ico", "!/robots.txt"]
+  },
+
+  // Email relay, refunds, unpaid-order expiry, pruning.
+  "triggers": { "crons": ["* * * * *"] },
+
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
+
+  // SUPABASE_ANON_KEY and RAZORPAY_KEY_ID are set in the Cloudflare dashboard; keep them on deploy.
+  "keep_vars": true,
+
+  "vars": {
+    "ENVIRONMENT": "production",
+    "SITE_URL": "https://casacimelio.com",
+    "SUPABASE_URL": "https://epltacygfpetklfgljmz.supabase.co",
+    "EMAIL_FROM": "Casa Cimelio <hello@casacimelio.com>",
+    "PAYMENT_PROVIDER": "razorpay"
+    // SUPABASE_ANON_KEY and RAZORPAY_KEY_ID are public values; set them in the dashboard.
+    // Secrets (never here): SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, RATE_LIMIT_SALT,
+    // RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET.
+    // Local development overrides these in .dev.vars (ENVIRONMENT=development,
+    // PAYMENT_PROVIDER=mock) against a separate, non-production Supabase project.
+  }
+}

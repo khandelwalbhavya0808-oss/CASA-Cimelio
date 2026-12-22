@@ -1,0 +1,29 @@
+# Typecheck, tests and a production build on every pull request and push to main.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run test
+      - run: bun run build
+      - name: No server secrets in the browser bundle
+        run: |
+          if grep -rIlE "service_role|SUPABASE_SERVICE_ROLE_KEY|RESEND_API_KEY|RAZORPAY_KEY_SECRET|re_[A-Za-z0-9]{20,}" dist; then
+            echo "Secret-looking string found in dist/"; exit 1
+          fi

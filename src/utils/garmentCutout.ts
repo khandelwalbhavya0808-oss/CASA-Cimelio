@@ -5,27 +5,6 @@ export interface CutoutResult {
   height: number;
 }
 
-const CUSTOM_CUTOUT_STORAGE_KEY = 'cc_admin_custom_cutouts_v1';
-
-export function loadCustomCutouts(): Record<string, string> {
-  try {
-    const raw = localStorage.getItem(CUSTOM_CUTOUT_STORAGE_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw) as Record<string, string>;
-    return typeof parsed === 'object' && parsed !== null ? parsed : {};
-  } catch {
-    return {};
-  }
-}
-
-export function saveCustomCutouts(map: Record<string, string>): void {
-  try {
-    localStorage.setItem(CUSTOM_CUTOUT_STORAGE_KEY, JSON.stringify(map));
-  } catch {
-    // Ignore storage quota errors for very large uploads
-  }
-}
-
 function toHex(r: number, g: number, b: number): string {
   const c = (v: number) =>
     Math.max(0, Math.min(255, Math.round(v)))
