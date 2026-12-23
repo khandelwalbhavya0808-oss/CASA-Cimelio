@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Volume2, VolumeX } from 'lucide-react';
+import { playScissorsSnip, useAtelierSound } from '../utils/atelierAudio';
 import type { StagePalette } from '../utils/stagePalette';
 import { CasaCimelioCrest } from './AtelierVisuals';
 import {
@@ -132,6 +134,7 @@ export function LoadingCurtain({
       : false
   );
   const [inHandoff, setInHandoff] = useState<boolean>(false);
+  const { soundEnabled, toggleSound } = useAtelierSound();
 
   // Refs for zero-jank 60fps imperative DOM updates
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -182,6 +185,7 @@ export function LoadingCurtain({
     let lastCaptionIdx = prefersReduced ? -1 : 0;
     let lastSkipVis = prefersReduced;
     let handoffFired = false;
+    let snipSoundPlayed = false;
 
     // Skip state (0.4s accelerated circular colour spread)
     let skipActive = false;
@@ -507,6 +511,11 @@ export function LoadingCurtain({
             const tickOut = 1 - clamp01((elapsed - 2.58) / 0.08);
             const cutTickOpacity = tickIn * tickOut;
             shearsRef.current?.setState(angle, cutTickOpacity);
+
+            if (elapsed >= SNIP_INSTANT && !snipSoundPlayed) {
+              snipSoundPlayed = true;
+              playScissorsSnip();
+            }
           } else {
             shearsWrapRef.current.style.opacity = '0';
           }
@@ -776,8 +785,22 @@ export function LoadingCurtain({
             </span>
           </div>
 
-          {/* Bottom-Right: Skip button (visible from 0.3s until colour spread) */}
-          <div className="absolute bottom-0 right-0 flex items-end">
+          {/* Bottom-Right: Quiet Sound Toggle + Skip button */}
+          <div className="absolute bottom-0 right-0 flex items-center gap-3 sm:gap-4">
+            <button
+              type="button"
+              onClick={toggleSound}
+              aria-label={soundEnabled ? 'Mute intro sound' : 'Enable intro sound'}
+              aria-pressed={soundEnabled}
+              className="pointer-events-auto inline-flex items-center justify-center min-h-[44px] min-w-[36px] text-[#311114]/60 hover:text-[#311114] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary rounded-sm"
+            >
+              {soundEnabled ? (
+                <Volume2 className="w-3.5 h-3.5" strokeWidth={1.7} aria-hidden="true" />
+              ) : (
+                <VolumeX className="w-3.5 h-3.5" strokeWidth={1.7} aria-hidden="true" />
+              )}
+            </button>
+
             <button
               id="cc-skip-intro"
               type="button"
@@ -785,7 +808,7 @@ export function LoadingCurtain({
               disabled={!skipVisible}
               tabIndex={skipVisible ? 0 : -1}
               aria-label="Skip intro animation"
-              className={`inline-flex items-center justify-end min-h-[44px] min-w-[44px] pl-4 pt-3 font-label text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#311114]/70 hover:text-[#311114] transition-opacity duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary rounded-sm ${
+              className={`inline-flex items-center justify-end min-h-[44px] min-w-[44px] pl-1 pt-0.5 font-label text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#311114]/70 hover:text-[#311114] transition-opacity duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary rounded-sm ${
                 skipVisible
                   ? 'opacity-100 pointer-events-auto cursor-pointer'
                   : 'opacity-0 pointer-events-none'

@@ -23,6 +23,11 @@ import {
   type Product,
   type RouteId,
 } from './data/catalog';
+import {
+  bindAtelierAudioUnlock,
+  playBagChime,
+  unlockAtelierAudio,
+} from './utils/atelierAudio';
 import { loadCustomCutouts, saveCustomCutouts } from './utils/garmentCutout';
 import type { MonogramSpec } from './utils/monogram';
 import {
@@ -93,6 +98,10 @@ export default function App() {
     return () => window.clearTimeout(id);
   }, [toastMessage]);
 
+  useEffect(() => {
+    bindAtelierAudioUnlock();
+  }, []);
+
   const handleFinishLoader = useCallback(() => {
     setShowLoader(false);
     setIntroPhase('done');
@@ -100,6 +109,7 @@ export default function App() {
   }, []);
 
   const handleReplayIntro = () => {
+    unlockAtelierAudio();
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     setIntroPhase('active');
     setLoaderPlayKey((k) => k + 1);
@@ -205,6 +215,8 @@ export default function App() {
         },
       ];
     });
+    unlockAtelierAudio();
+    playBagChime();
     setToastMessage(`Added ${payload.product.name} to bespoke bag`);
     setBagOpen(true);
   };

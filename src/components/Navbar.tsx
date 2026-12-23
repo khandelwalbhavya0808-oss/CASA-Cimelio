@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Heart, Menu, Search, ShoppingBag, X } from 'lucide-react';
+import { Heart, Menu, Search, ShoppingBag, Volume2, VolumeX, X } from 'lucide-react';
 import type { RouteId } from '../data/catalog';
+import { useAtelierSound } from '../utils/atelierAudio';
 import { CasaCimelioWordmark } from './CasaCimelioBrandMark';
 import type { IntroPhase } from './LoadingCurtain';
 
@@ -33,6 +34,7 @@ export function Navbar({
   introPhase = 'done',
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { soundEnabled, toggleSound } = useAtelierSound();
 
   const handleNavClick = (route: RouteId) => {
     setMobileMenuOpen(false);
@@ -106,6 +108,25 @@ export function Navbar({
             isHeaderHidden ? 'pointer-events-none' : 'pointer-events-auto'
           } flex items-center gap-1 lg:gap-1.5 rounded-full bg-surface-container-low/92 backdrop-blur-md border border-outline-variant px-2 lg:px-3 py-1 lg:py-1.5 shrink-0`}
         >
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-label={soundEnabled ? 'Mute atelier sound cues' : 'Enable atelier sound cues'}
+            aria-pressed={soundEnabled}
+            title={soundEnabled ? 'Sound on — click to mute' : 'Sound muted — click to enable'}
+            className={`inline-flex items-center justify-center w-9 h-9 lg:w-8 lg:h-8 rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary ${
+              soundEnabled
+                ? 'text-on-surface hover:bg-surface-container'
+                : 'text-on-surface-variant/65 hover:text-on-surface hover:bg-surface-container'
+            }`}
+          >
+            {soundEnabled ? (
+              <Volume2 className="w-[16px] h-[16px]" strokeWidth={1.6} aria-hidden="true" />
+            ) : (
+              <VolumeX className="w-[16px] h-[16px]" strokeWidth={1.6} aria-hidden="true" />
+            )}
+          </button>
+
           <button
             type="button"
             onClick={onOpenSearch}

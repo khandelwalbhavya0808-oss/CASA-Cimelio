@@ -24,6 +24,7 @@ import {
   type FabricBolt,
   type Product,
 } from '../data/catalog';
+import { playFabricRustle } from '../utils/atelierAudio';
 import { FabricCareGuideModal } from './FabricCareGuideModal';
 import { FabricMicroscopeModal } from './FabricMicroscopeModal';
 import { ProductPicture } from './ProductPicture';
@@ -276,6 +277,7 @@ export function FabricsView({
       if (activeIndexRef.current !== nearest) {
         activeIndexRef.current = nearest;
         setActiveIndex(nearest);
+        playFabricRustle('cloth');
       }
 
       const mid = (count - 1) / 2;
@@ -769,6 +771,7 @@ export function FabricsView({
   const handleSelectCompositionFilter = useCallback(
     (nextFilter: CompositionFilterId) => {
       if (nextFilter === compositionFilter) return;
+      playFabricRustle('filter');
 
       if (rafIdRef.current !== null) {
         window.cancelAnimationFrame(rafIdRef.current);
@@ -1067,7 +1070,10 @@ export function FabricsView({
                 <div className="lg:col-span-6 flex items-center justify-center">
                   <button
                     type="button"
-                    onClick={() => setMicroscopeIndex(idx)}
+                    onClick={() => {
+                      playFabricRustle('light');
+                      setMicroscopeIndex(idx);
+                    }}
                     aria-label={`Inspect microscopic weave of ${bolt.name}`}
                     className="group relative w-full max-w-[480px] aspect-[5/2] cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary rounded-md"
                   >
@@ -1123,8 +1129,10 @@ export function FabricsView({
                       onBlur={() => handleSwatchPointerLeave(idx)}
                       onClick={() => {
                         if (isActive) {
+                          playFabricRustle('light');
                           setMicroscopeIndex(idx);
                         } else {
+                          playFabricRustle('cloth');
                           scrollToFabric(idx);
                         }
                       }}
@@ -1622,12 +1630,14 @@ export function FabricsView({
         onPrev={() => {
           if (microscopeIndex === null || microscopeIndex <= 0) return;
           const prevIdx = microscopeIndex - 1;
+          playFabricRustle('cloth');
           setMicroscopeIndex(prevIdx);
           scrollToFabric(prevIdx, true);
         }}
         onNext={() => {
           if (microscopeIndex === null || microscopeIndex >= count - 1) return;
           const nextIdx = microscopeIndex + 1;
+          playFabricRustle('cloth');
           setMicroscopeIndex(nextIdx);
           scrollToFabric(nextIdx, true);
         }}
